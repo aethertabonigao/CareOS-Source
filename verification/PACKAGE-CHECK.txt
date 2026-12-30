@@ -1,0 +1,32 @@
+CareOS 0.6.1 Supabase integration verification
+
+Maven verify passed 41 tests with zero failures, errors or skips.
+The original JavaFX test exercised 0.6 navigation, the building and room inspector, patient files, role edits and chat.
+The Java service used an isolated PostgreSQL test database. Two Java clients shared fictional registration, appointments, lab, pharmacy, billing, attachments, layout, chat, notification, approval and inventory data.
+Role checks restricted access, including calls made outside the desktop UI.
+The shared patient and room survived service restart.
+The existing demo administrator signed in through live Supabase Auth and opened the original 0.6 workspace against the isolated test database.
+The Windows service started against the live Supabase project with full certificate and hostname verification. The existing demo administrator signed in, then read the patient directory and all nine hospital levels.
+The packaged EXE opened the 0.6 sign-in screen and employee request button without creating a local database.
+The updated Windows launcher recognizes the existing CareOS service before requesting the database password. It correctly distinguishes an unrelated listener on the configured port. The saved password was encrypted with Windows DPAPI and successfully read back for the current account.
+Performance and demo data update
+The active service runs the HikariCP connection-pool build. All 41 Maven tests passed with no failures or skips.
+Three live runs on each build found median workspace startup data loading of 17,900 ms before and 657 ms after, dashboard loading of 5,535 ms before and 492 ms after, and directory loading of 4,346 ms before and 247 ms after.
+The demo import was run twice against live Supabase and the repeat run skipped it. Normal CareOS requests verified 60 fictional patients, 90 visits and invoices, 6 doctor profiles, 16 inventory batches, 46 released lab results, 7 pending lab requests, 53 prescriptions, and 2 inpatient admissions.
+The live service and the extracted copy under Downloads were updated.
+In-app password setup
+All 42 Maven tests passed. The native Windows EXE was opened with a fresh credential folder. The masked database password field appeared immediately below the normal staff password. One click started the bundled service and signed the demo administrator into the live Supabase workspace. The same EXE was closed and reopened, connected to Supabase using the Windows-encrypted password, and displayed the staff sign-in screen without a database password prompt.
+
+Workspace refresh
+The full verification run passed all 42 tests. The final compact search and migration-lock changes passed the JavaFX and isolated PostgreSQL integration checks again.
+The packaged CareOS.exe loaded the sign-in screen using a new Windows credential folder. The Windows ZIP contains the launcher and the bundled Java service. Shared workflows were verified against the isolated PostgreSQL instance with fictional data. The refresh did not connect to live Supabase during verification.
+
+Main Dashboard and profile refresh
+The suite recorded 43 passing tests after rerunning the JavaFX smoke check with a fictional prescription fixture. The isolated PostgreSQL integration checked avatar visibility and removal, prescription and batch detail, and medicine image display. The packaged Windows executable reached the redesigned sign-in with an empty credential folder. Tests used fictional data and did not connect to live Supabase.
+
+Selection, room tabs, and opening sequence
+Maven verify passed all 43 tests. The JavaFX test verified the approximately five-second startup, the sign-in Help button, single-click selection, double-click navigation for patients and medicines, and room tabs that refresh without opening a separate window.
+The packaged CareOS.exe reached sign-in with an empty Windows credential folder. The database integration used isolated PostgreSQL and fictional data.
+
+Sign-in shadows and doctor profile tabs
+All 43 checks passed across the isolated PostgreSQL and desktop test runs. The JavaFX test confirmed both sign-in shadows, doctor profile opening from the directory and workspace search, and tab reuse during edits and refresh.

@@ -1,0 +1,1046 @@
+# CareOS — Integrated Hospital Management System
+
+## 1. Project Context
+
+I am a BS Information Technology student at STI College. Our Human-Computer Interaction (HCI) and Object-Oriented Programming (OOP) professors are collaborating on a group project where we are tasked with developing a hospital system using Java.
+
+Our professors have given us considerable creative freedom regarding the system's functionality and complexity.
+
+I want to develop a professional, modern, functional desktop application called **CareOS**.
+
+CareOS should feel like an operating system for an entire hospital rather than a traditional student-made hospital registration system.
+
+Act as my senior software engineer, software architect, UI/UX designer, database architect, and development partner throughout this project.
+
+## 2. Project Objectives
+
+- Develop a fully functional hospital management system.
+- Demonstrate practical applications of OOP concepts.
+- Demonstrate excellent HCI and UI/UX principles.
+- Create a professional-looking desktop application.
+- Connect different hospital departments through a centralized system.
+- Simulate the complete patient journey from registration to discharge.
+- Build a maintainable and expandable software architecture.
+- Create a project that is impressive enough to include in our professional portfolios.
+
+## 3. Technology Stack
+
+Use the following technologies as the preferred stack:
+
+- Java 21 LTS
+- JavaFX for the graphical user interface
+- SQLite for persistent local database storage
+- JDBC for database connectivity
+- Maven for dependency management
+- Eclipse IDE compatibility
+- JavaFX animations and transitions
+- JUnit for automated testing
+- Git for version control
+
+Java must be the primary and only general-purpose programming language used in the application.
+
+Do not use React, JavaScript, HTML-based interfaces, Electron, Python, or web-based frontend frameworks.
+
+JavaFX CSS, FXML, SQL, and external Java libraries may be used if permitted by our professors. Keep the architecture adaptable in case strictly Java-only source files are required.
+
+Prefer free and open-source libraries. Do not require paid APIs or subscriptions.
+
+## 4. Branding and Design Direction
+
+**Product name:** CareOS
+
+**Full name:** CareOS — Integrated Hospital Management System
+
+**Tagline:** Every patient. Every department. One system.
+
+The application should have its own recognizable visual identity.
+
+Take design inspiration from:
+
+- Linear
+- Notion
+- Apple Health
+- Microsoft Fluent Design
+- Stripe Dashboard
+- Modern electronic medical record software
+
+Do not directly copy these applications. Create an original design system for CareOS.
+
+### Visual Style
+
+- Premium, minimalist, professional healthcare aesthetic
+- Clean typography
+- Spacious layouts
+- Subtle rounded corners
+- Consistent iconography
+- Modern sidebar navigation
+- Interactive dashboard cards
+- Smooth page transitions
+- Subtle hover animations
+- Skeleton loading states where appropriate
+- Light and dark modes
+- Accessible color contrast
+- Minimal visual clutter
+
+### Suggested Color Palette
+
+- Primary: Medical teal — #0D9488
+- Dark background: #0B1120
+- Light background: #F8FAFC
+- Primary text: #0F172A
+- Secondary text: #64748B
+- Success: #22C55E
+- Warning: #F59E0B
+- Error: #EF4444
+- Information: #3B82F6
+
+Use semantic colors consistently. Do not rely on color alone to communicate important information.
+
+Avoid the outdated appearance commonly associated with default Java Swing applications.
+
+## 5. User Roles and Authentication
+
+Implement a role-based authentication and authorization system.
+
+### Administrator
+
+- Manage employee accounts
+- Manage user permissions
+- Manage hospital departments
+- View hospital-wide analytics
+- View audit logs
+- Configure system settings
+- Manage database backups
+
+### Doctor
+
+- View assigned patients
+- View appointment schedules
+- Access authorized patient medical histories
+- Record consultation findings
+- Record diagnoses
+- Issue prescriptions
+- Request laboratory tests
+- Recommend admission or discharge
+
+### Nurse
+
+- View assigned patients
+- Record vital signs
+- Monitor patient status
+- Manage nursing notes
+- Update room occupancy
+- Track patient care activities
+
+### Receptionist
+
+- Register new patients
+- Search existing patients
+- Schedule appointments
+- Generate queue numbers
+- Check patients in
+- Manage appointment cancellations
+
+### Pharmacist
+
+- View prescriptions
+- Process medicine requests
+- Manage medicine inventory
+- Monitor stock levels
+- Monitor expiration dates
+- Record dispensing transactions
+
+### Cashier
+
+- Generate patient bills
+- Record simulated payments
+- Calculate outstanding balances
+- Generate receipts
+- View transaction history
+
+### Patient
+
+- View personal profile
+- Book appointments
+- View appointment history
+- Check queue status
+- View authorized medical records
+- View prescriptions
+- View billing history
+
+### Laboratory Technician
+
+- View laboratory requests
+- Update test status
+- Record test results
+- Release completed results to authorized staff
+
+Every role must have its own dashboard and appropriate access permissions.
+
+Enforce permissions in the application logic, not just by hiding navigation buttons.
+
+## 6. Core System Modules
+
+### Module 01 — Authentication
+
+Create a professional login experience with:
+
+- Username or email
+- Password
+- Show or hide password
+- Input validation
+- Role-based redirection
+- Secure password hashing
+- Session management
+- Logout
+- Demo accounts
+- Login error feedback
+
+Never store passwords in plain text.
+
+### Module 02 — Hospital Dashboard
+
+Create an interactive dashboard containing:
+
+- Total registered patients
+- Patients admitted today
+- Available doctors
+- Upcoming appointments
+- Occupied and available beds
+- Pending laboratory requests
+- Pharmacy stock warnings
+- Daily and monthly revenue
+- Recent hospital activities
+- Patient admission trends
+- Department statistics
+- Interactive charts
+- Quick actions
+
+All dashboard statistics must come from actual database records rather than permanently hardcoded values.
+
+### Module 03 — Patient Management
+
+Implement a complete patient management module.
+
+Features:
+
+- Patient registration
+- Unique patient identification number
+- Patient profile picture
+- Personal information
+- Emergency contacts
+- Medical history
+- Allergy records
+- Previous consultations
+- Appointment history
+- Admission history
+- Prescription history
+- Billing history
+- Patient search
+- Advanced filters
+- Profile editing
+- Duplicate patient warnings
+- Patient archiving
+
+Each patient should have a comprehensive profile page with organized tabs and a chronological medical timeline.
+
+### Module 04 — Electronic Medical Records
+
+Implement electronic medical records containing:
+
+- Patient information
+- Consultation history
+- Recorded symptoms
+- Doctor-entered diagnoses
+- Treatment notes
+- Allergies
+- Vital signs
+- Prescriptions
+- Laboratory results
+- Admission and discharge records
+
+Maintain timestamps and identify which authorized employee created or updated each record.
+
+Medical records must remain connected to the correct patient.
+
+### Module 05 — Appointment Scheduling
+
+Create an interactive appointment calendar.
+
+Features:
+
+- Daily, weekly, and monthly calendar views
+- Doctor availability
+- Department selection
+- Appointment booking
+- Appointment rescheduling
+- Appointment cancellation
+- Appointment confirmation
+- Conflict detection
+- Upcoming appointment reminders
+- Appointment status tracking
+
+Prevent double bookings.
+
+Use appointment statuses such as:
+
+- Scheduled
+- Confirmed
+- Checked In
+- Waiting
+- In Consultation
+- Completed
+- Cancelled
+- No Show
+
+### Module 06 — Queue Management
+
+Create a hospital queue management system.
+
+Features:
+
+- Automatic queue number generation
+- Department-specific queues
+- Current serving number
+- Waiting patient list
+- Estimated waiting time
+- Call next patient
+- Skip patient
+- Recall patient
+- Complete consultation
+- Staff-assigned priority categories
+
+Create a separate full-screen queue display that could be shown on a hospital television or monitor.
+
+Use appropriate Java data structures to demonstrate queue management.
+
+Do not automatically determine medical urgency. Priority must be assigned by authorized staff in the simulation.
+
+### Module 07 — Doctor Consultation
+
+Create a dedicated consultation workspace.
+
+Features:
+
+- Patient summary
+- Previous medical history
+- Nurse-recorded vital signs
+- Consultation notes
+- Symptoms
+- Doctor-entered diagnosis
+- Prescription creation
+- Laboratory requests
+- Admission requests
+- Follow-up appointment scheduling
+
+Completing a consultation should update the patient's medical history and appointment status.
+
+### Module 08 — Nurse Station
+
+Create a nurse dashboard containing:
+
+- Assigned patients
+- Patient status
+- Room assignments
+- Nursing notes
+- Care activity checklist
+- Vital sign recording
+- Patient monitoring history
+
+Allow nurses to record:
+
+- Heart rate
+- Blood pressure
+- Temperature
+- Respiratory rate
+- Oxygen saturation
+- Weight
+- Height
+
+Create an optional simulated patient monitoring interface with animated graphs. Clearly label all generated monitoring data as simulated.
+
+### Module 09 — Interactive Hospital Floor Plan
+
+This should be one of CareOS's signature features.
+
+Create an interactive visual hospital floor plan using JavaFX.
+
+Include:
+
+- Multiple hospital floors
+- Patient rooms
+- Emergency department
+- Intensive care unit
+- General wards
+- Operating rooms
+- Laboratory
+- Pharmacy
+- Reception area
+- Billing department
+
+Display bed and room statuses such as:
+
+- Available
+- Occupied
+- Reserved
+- Under Maintenance
+- Cleaning
+
+Allow authorized users to click a room or bed to view details, assign a patient, transfer a patient, or update availability.
+
+The floor plan should support zooming, panning, floor switching, and filtering where practical.
+
+Room occupancy statistics must update when patients are admitted, transferred, or discharged.
+
+### Module 10 — Admission and Discharge
+
+Implement inpatient management.
+
+Features:
+
+- Patient admission
+- Room and bed assignment
+- Attending physician assignment
+- Admission date
+- Room transfers
+- Admission status
+- Room charge calculation
+- Discharge documentation
+- Bed release
+- Admission history
+
+Discharging a patient should update the room availability, patient records, and billing information.
+
+### Module 11 — Pharmacy Management
+
+Create a complete pharmacy inventory and prescription processing system.
+
+Features:
+
+- Medicine registration
+- Medicine categories
+- Generic and brand names
+- Stock quantity
+- Batch numbers
+- Expiration dates
+- Unit prices
+- Suppliers
+- Stock movement history
+- Prescription processing
+- Medicine dispensing
+- Low-stock notifications
+- Expiration notifications
+- Inventory search and filters
+
+Dispensing medicine must automatically reduce inventory and update the patient's bill.
+
+Prevent negative stock quantities and dispensing of expired inventory.
+
+### Module 12 — Laboratory Management
+
+Features:
+
+- Laboratory test catalog
+- Doctor-generated laboratory requests
+- Pending test queue
+- Test processing status
+- Result recording
+- Result release
+- Laboratory test pricing
+- Patient laboratory history
+
+Completed results should appear in the patient's authorized medical records.
+
+### Module 13 — Billing and Payments
+
+Create a centralized billing system.
+
+Automatically calculate charges from:
+
+- Doctor consultations
+- Hospital room usage
+- Medicines
+- Laboratory tests
+- Medical procedures
+- Other hospital services
+
+Include:
+
+- Itemized invoices
+- Discounts
+- Simulated insurance deductions
+- Outstanding balances
+- Partial payments
+- Payment history
+- Printable receipts
+- PDF invoice generation
+- Transaction search
+- Daily revenue reports
+
+Use Philippine pesos as the default currency.
+
+Use BigDecimal for monetary calculations instead of relying on floating-point arithmetic.
+
+All payment processing must be simulated. Do not integrate real financial transactions.
+
+### Module 14 — Emergency Department
+
+Create a dedicated emergency department workspace.
+
+Features:
+
+- Emergency patient registration
+- Staff-assigned urgency levels
+- Emergency queue
+- Assigned medical staff
+- Bed availability
+- Patient status tracking
+- Admission or transfer requests
+
+Use fictional scenarios and avoid presenting CareOS as a real clinical decision-making system.
+
+### Module 15 — Employee and Department Management
+
+Features:
+
+- Employee profiles
+- Employee identification numbers
+- Departments
+- Job roles
+- Specializations
+- Work schedules
+- Account status
+- Permission management
+- Doctor availability
+
+### Module 16 — Analytics and Reports
+
+Create a hospital analytics center containing:
+
+- Patient admission trends
+- Appointment completion rates
+- Average waiting times
+- Bed occupancy rates
+- Department activity
+- Medicine consumption
+- Inventory statistics
+- Revenue trends
+- Daily, weekly, and monthly reports
+
+Allow filtering by date and department.
+
+Support exporting reports to CSV and PDF where permitted.
+
+### Module 17 — Notifications
+
+Implement an application-wide notification center.
+
+Examples:
+
+- Upcoming appointments
+- New patient assignments
+- Laboratory results available
+- Pending prescriptions
+- Low medicine stock
+- Expiring medicines
+- Room availability updates
+- Pending payments
+
+Include unread counts, timestamps, and notification categories.
+
+### Module 18 — Settings and Security
+
+Features:
+
+- Light and dark themes
+- Profile settings
+- Password changes
+- Font size preferences
+- Notification preferences
+- Database backup and restore
+- Account management
+- Audit logs
+- Session timeout
+- System information
+
+## 7. Complete Patient Journey
+
+All modules must be interconnected.
+
+The following workflow should be fully functional:
+
+1. A receptionist registers a new patient.
+2. The receptionist schedules an appointment.
+3. The patient receives a queue number.
+4. A nurse records the patient's vital signs.
+5. A doctor reviews the patient's information.
+6. The doctor records consultation findings and a diagnosis.
+7. The doctor creates a prescription or laboratory request.
+8. The laboratory technician processes the requested test, if applicable.
+9. The pharmacist dispenses the prescribed medicine.
+10. Medicine inventory automatically updates.
+11. Consultation, medicine, and laboratory charges appear in the patient's bill.
+12. The cashier records a simulated payment.
+13. The system generates a receipt.
+14. The patient completes the visit.
+15. The patient's medical history and hospital analytics update.
+
+For inpatient cases, include admission, room assignment, room charges, transfers, and discharge.
+
+This complete workflow should be the centerpiece of our final project demonstration.
+
+## 8. Object-Oriented Programming Requirements
+
+Our OOP professor should be able to clearly identify the concepts we learned in class.
+
+Use meaningful implementations of the following:
+
+### Encapsulation
+
+- Private fields
+- Controlled access through methods
+- Getters and setters where appropriate
+- Input validation
+- Protection of object state
+
+### Inheritance
+
+Create a logical class hierarchy such as:
+
+- Abstract Person
+  - Patient
+  - Abstract Employee
+    - Doctor
+    - Nurse
+    - Receptionist
+    - Pharmacist
+    - Cashier
+    - Administrator
+    - LaboratoryTechnician
+
+Use inheritance only where a genuine is-a relationship exists.
+
+### Abstraction
+
+Use abstract classes for shared properties and behavior.
+
+Examples:
+
+- Person
+- Employee
+- HospitalService
+- BillableService
+- AbstractController, if appropriate
+
+Include abstract methods that concrete subclasses must implement.
+
+### Interfaces
+
+Use meaningful interfaces such as:
+
+- Schedulable
+- Billable
+- Reportable
+- Prescribable
+- Searchable
+- Notifiable
+- Auditable
+
+Demonstrate classes implementing multiple interfaces where appropriate.
+
+### Polymorphism
+
+Demonstrate different implementations of shared behavior.
+
+For example, consultation services, laboratory services, and room services should calculate their charges differently through a shared Billable interface.
+
+### Method Overriding
+
+Use overridden methods in concrete subclasses to implement specialized behavior.
+
+### Method Overloading
+
+Use overloaded methods where appropriate, such as searching patients using different parameters.
+
+### Additional Java Concepts
+
+Include appropriate applications of:
+
+- Constructors
+- Constructor chaining
+- Collections
+- ArrayList
+- HashMap
+- Queue
+- PriorityQueue
+- Generics
+- Enumerations
+- Exception handling
+- Custom exceptions
+- File handling
+- JDBC
+- Multithreading
+- JavaFX event handling
+- Lambda expressions
+- Java streams
+
+Do not force OOP concepts into unrelated features simply to demonstrate them.
+
+Create documentation identifying where each concept is used, including class names, method names, and explanations that students can understand.
+
+## 9. Software Architecture
+
+Use a clean, modular architecture with separation of responsibilities.
+
+Suggested package structure:
+
+    com.careos
+    ├── app
+    ├── config
+    ├── model
+    │   ├── person
+    │   ├── employee
+    │   ├── patient
+    │   ├── appointment
+    │   ├── medical
+    │   ├── billing
+    │   └── inventory
+    ├── interfaces
+    ├── enums
+    ├── repository
+    ├── service
+    ├── controller
+    ├── view
+    ├── components
+    ├── security
+    ├── database
+    ├── exception
+    ├── validation
+    ├── util
+    └── test
+
+Follow these architectural principles:
+
+- Models represent application data and domain behavior.
+- Repositories handle database operations.
+- Services handle business logic.
+- Controllers coordinate interface actions.
+- Views handle graphical presentation.
+- Security components handle authentication and authorization.
+- Reusable UI components maintain visual consistency.
+
+Do not put all application logic inside one Main.java file.
+
+Do not place SQL queries directly inside graphical interface components.
+
+Use database transactions for operations that update multiple related records.
+
+Keep the code understandable for college students while maintaining professional software engineering practices.
+
+## 10. Database Requirements
+
+Design a normalized relational database.
+
+Suggested tables:
+
+- users
+- roles
+- permissions
+- role_permissions
+- employees
+- departments
+- patients
+- emergency_contacts
+- appointments
+- queues
+- consultations
+- medical_records
+- vital_signs
+- allergies
+- prescriptions
+- prescription_items
+- medicines
+- medicine_batches
+- inventory_transactions
+- suppliers
+- floors
+- rooms
+- beds
+- admissions
+- room_transfers
+- laboratory_tests
+- laboratory_requests
+- laboratory_results
+- invoices
+- invoice_items
+- payments
+- notifications
+- audit_logs
+- settings
+
+Use primary keys, foreign keys, constraints, indexes, and appropriate relationships.
+
+Use prepared statements to prevent SQL injection.
+
+Enable SQLite foreign key enforcement.
+
+Create realistic fictional seed data so the application looks populated during demonstrations.
+
+Ensure data remains saved after the application closes and reopens.
+
+## 11. HCI Requirements
+
+Our HCI professor should be able to identify practical applications of usability principles.
+
+Apply Nielsen's 10 usability heuristics:
+
+1. Visibility of system status
+2. Match between the system and the real world
+3. User control and freedom
+4. Consistency and standards
+5. Error prevention
+6. Recognition rather than recall
+7. Flexibility and efficiency of use
+8. Aesthetic and minimalist design
+9. Help users recognize, diagnose, and recover from errors
+10. Help and documentation
+
+Also implement:
+
+- Accessible typography
+- Keyboard navigation
+- Clear visual hierarchy
+- Meaningful empty states
+- Helpful error messages
+- Confirmation dialogs
+- Searchable dropdown menus
+- Consistent navigation
+- Form validation
+- Tooltips
+- Status indicators
+- Breadcrumbs where appropriate
+- Appropriate loading feedback
+- Responsive layouts for different desktop window sizes
+
+Create reusable UI components for:
+
+- Buttons
+- Input fields
+- Search bars
+- Tables
+- Dialogs
+- Status badges
+- Dashboard cards
+- Sidebar navigation
+- Toast notifications
+- Calendar components
+- Dropdown menus
+- Charts
+
+Include usability testing scenarios and document how the interface applies HCI principles.
+
+## 12. Signature Features
+
+Prioritize these features to distinguish CareOS from ordinary hospital management projects:
+
+### Interactive Hospital Digital Floor Plan
+
+A visual representation of hospital floors, rooms, and beds connected to actual database records.
+
+### Global Command Palette
+
+Press Ctrl+K to open a searchable command palette.
+
+Users should be able to search authorized patients, navigate to modules, and perform permitted quick actions.
+
+### Patient Medical Timeline
+
+A chronological visual history of appointments, consultations, prescriptions, laboratory tests, admissions, and payments.
+
+### Live Queue Display
+
+A separate full-screen interface showing current queue numbers and department information without exposing private patient details.
+
+### Dynamic Role-Based Dashboards
+
+Each user role receives a unique dashboard containing relevant information and quick actions.
+
+### Simulated Patient Monitoring
+
+Animated vital-sign charts for educational demonstration purposes.
+
+### QR Patient Identification
+
+Generate a QR code containing a non-sensitive patient identifier. Allow authorized users to retrieve the corresponding patient profile.
+
+### Application-Wide Theme Switching
+
+Allow users to switch between light and dark modes without restarting the application.
+
+### Audit Trail
+
+Record important employee actions with timestamps and account identifiers.
+
+### Optional Multi-Computer Mode
+
+If the core application is complete, explore a Java-based client-server architecture that allows multiple hospital workstations to communicate over a local network.
+
+Do not attempt this feature until the single-computer application is stable.
+
+## 13. Performance and Quality Requirements
+
+- Keep the interface responsive.
+- Perform long-running database operations outside the JavaFX application thread where appropriate.
+- Use reusable components.
+- Avoid unnecessary dependencies.
+- Validate user input.
+- Handle database failures gracefully.
+- Prevent duplicate records where appropriate.
+- Prevent invalid state transitions.
+- Prevent unauthorized data access.
+- Ensure all important buttons perform their intended actions.
+- Avoid placeholder features that appear functional but do nothing.
+- Use realistic fictional data.
+- Test application behavior before declaring a feature complete.
+
+CareOS is an educational simulation, not certified hospital software. Never use real patient data or claim that the system is suitable for actual clinical deployment.
+
+## 14. Development Roadmap
+
+### Phase 1 — Planning and Design
+
+- Finalize project requirements
+- Design system architecture
+- Create database ERD
+- Create UML class diagrams
+- Create use case diagrams
+- Define user permissions
+- Establish visual design system
+- Create interface wireframes
+- Create development task breakdown
+
+### Phase 2 — Application Foundation
+
+- Set up Java and Maven project
+- Configure JavaFX
+- Configure SQLite
+- Create database initialization
+- Create authentication
+- Create role-based navigation
+- Create reusable UI components
+- Establish light and dark themes
+
+### Phase 3 — Core Patient Operations
+
+- Patient registration
+- Patient profiles
+- Appointment scheduling
+- Queue management
+- Nurse assessment
+- Doctor consultation
+- Medical records
+
+### Phase 4 — Hospital Operations
+
+- Admission and discharge
+- Room and bed management
+- Pharmacy
+- Laboratory
+- Billing
+- Employee management
+
+### Phase 5 — Advanced Features
+
+- Interactive hospital floor plan
+- Global command palette
+- Analytics
+- Notifications
+- QR identification
+- PDF reports
+- Simulated monitoring
+
+### Phase 6 — Testing and Presentation
+
+- Functional testing
+- Database integrity testing
+- Authorization testing
+- Usability testing
+- Bug fixing
+- Performance improvements
+- Documentation
+- Final presentation
+- Demonstration preparation
+
+Complete a working end-to-end patient workflow before spending excessive time on advanced features.
+
+## 15. Expected Deliverables
+
+By the end of the project, I want:
+
+- Complete Java source code
+- Functional desktop application
+- Maven project configuration
+- SQLite database schema
+- Fictional demonstration data
+- Installation instructions
+- Eclipse setup instructions
+- Windows application packaging where practical
+- UML class diagram
+- Entity relationship diagram
+- Use case diagram
+- System architecture diagram
+- User manual
+- Technical documentation
+- OOP concept documentation
+- HCI principle documentation
+- Test cases
+- Group task breakdown
+- Final presentation guide
+- Demonstration script
+
+## 16. Instructions for Working With Me
+
+Do not simply provide isolated code snippets and expect me to assemble the entire application manually.
+
+When working in the project workspace:
+
+- Inspect existing files before modifying them.
+- Create and maintain the actual project structure.
+- Write complete, functional implementations.
+- Preserve existing working features.
+- Keep track of completed and pending tasks.
+- Compile and test the application regularly.
+- Fix errors before proceeding to dependent features.
+- Explain important architectural decisions.
+- Document significant changes.
+- Identify blockers and limitations.
+- Do not claim that something works unless it has been appropriately verified.
+- Make the source code understandable enough for our group to explain during our defense.
+- Avoid unnecessary complexity that does not improve the project.
+
+Maintain a README.md, DEVELOPMENT.md, and TASKS.md file throughout development.
+
+When a major feature is completed, update the documentation and explain how it demonstrates OOP or HCI principles.
+
+## 17. Initial Task
+
+Begin by acting as the lead software architect for CareOS.
+
+First:
+
+1. Assess the project requirements and identify technical dependencies.
+2. Separate essential features from optional advanced features.
+3. Design the complete software architecture.
+4. Design the database schema and relationships.
+5. Design the OOP class hierarchy and interfaces.
+6. Establish the CareOS visual design system.
+7. Plan the graphical interface and navigation structure.
+8. Create a practical development roadmap with clear milestones.
+9. Identify any technical risks or assumptions that need confirmation.
+10. Initialize the Java project and begin implementing the application foundation once the architecture is established.
+
+Do not reduce CareOS to a basic CRUD application.
+
+Our goal is to build a visually impressive, technically sound, interconnected hospital management system that demonstrates what Java, OOP, and HCI can achieve together.
+
+Treat CareOS as a serious software product while keeping it achievable for a college development team.

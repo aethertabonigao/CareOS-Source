@@ -1,0 +1,2159 @@
+# CareOS — Enterprise Hospital Information System
+
+## 1. Primary Directive
+
+We have already developed an initial version of CareOS, but I am dissatisfied with its current appearance, functionality, organization, and overall software experience.
+
+I want you to perform a major redesign, architectural improvement, and functional expansion of the existing application.
+
+Do not treat this as a minor visual update. Transform CareOS into a sophisticated, highly organized, enterprise-grade Hospital Information System inspired by the operational complexity of major tertiary hospitals such as St. Luke's Medical Center, Makati Medical Center, and other internationally recognized healthcare institutions.
+
+These hospitals are references for the scale and complexity of hospital operations, not organizations that CareOS is affiliated with.
+
+CareOS should feel like a complete hospital operating platform that connects clinical care, hospital administration, finances, logistics, employees, facilities, and operational intelligence within one centralized application.
+
+The application must remain Java-based.
+
+Act as a senior enterprise software architect, Java engineer, database architect, healthcare systems designer, and professional UI/UX designer.
+
+Inspect the existing project before making changes. Preserve working functionality where appropriate, but refactor or replace poorly designed components when necessary.
+
+## 2. Product Identity
+
+**Product Name:** CareOS
+
+**Product Category:** Enterprise Hospital Information System
+
+**Tagline:** One system. Every department.
+
+CareOS should have a recognizable and consistent identity throughout the application.
+
+Create an original application logo for CareOS.
+
+Logo requirements:
+
+- Minimalist and recognizable
+- Geometric and contemporary
+- Inspired by healthcare, interconnected systems, and technology
+- Suitable for an enterprise software company
+- Avoid generic clip-art hospital crosses
+- Avoid excessive gradients or decorative elements
+- Recognizable at small sizes
+- Works in both monochrome and colored versions
+- Suitable for a Windows application icon
+
+Create the following logo variations:
+
+- Standalone application symbol
+- CareOS wordmark
+- Horizontal symbol and wordmark combination
+- Monochrome version
+- Light-background version
+- Dark-background version
+- Application icon
+
+Integrate the logo into:
+
+- Application window icon
+- Login screen
+- Sidebar
+- Splash screen
+- Loading screen
+- About page
+- Generated reports
+- Printed documents
+- Application installer, where applicable
+
+The branding should feel like a real enterprise software product.
+
+## 3. Mandatory Visual Reference
+
+Use the attached dashboard image as the primary visual reference for the entire redesign.
+
+Study its layout, proportions, typography, visual hierarchy, panel arrangement, spacing, navigation, charts, tables, and color treatment.
+
+The application must closely follow this design language while maintaining its own CareOS branding.
+
+Do not simply create a generic dashboard and apply a dark background.
+
+### Visual Characteristics
+
+- Near-black application background
+- Slightly lighter charcoal panels
+- Compact, organized sidebar navigation
+- Subtle panel borders
+- Carefully controlled rounded corners
+- Muted secondary text
+- Bright, readable primary text
+- Small but meaningful colored accents
+- Sophisticated charts and data visualization
+- Compact KPI cards
+- Dense but readable information
+- Professional tables
+- Minimal visual noise
+- Balanced spacing
+- Clear section hierarchy
+- Modern enterprise software appearance
+
+The attached reference should influence every major screen, not just the dashboard.
+
+### Suggested Design Tokens
+
+Dark theme:
+
+- Application background: #09090B
+- Sidebar background: #111113
+- Primary panel: #141416
+- Elevated panel: #1A1A1D
+- Hover surface: #222226
+- Border: #29292E
+- Primary text: #F4F4F5
+- Secondary text: #A1A1AA
+- Muted text: #71717A
+- Primary accent: #34D399
+- Information: #60A5FA
+- Warning: #F59E0B
+- Critical: #F87171
+- Purple accent: #A78BFA
+
+Adjust these values where necessary to achieve accessible contrast and visual consistency.
+
+### Typography
+
+Use Inter, Geist, Manrope, or another suitable modern sans-serif font.
+
+Avoid default Java desktop typography where possible.
+
+Establish a consistent typography scale:
+
+- Page titles: 24–28px
+- Section titles: 16–18px
+- Card titles: 13–15px
+- Main statistics: 28–36px
+- Body text: 13–14px
+- Table text: 12–13px
+- Supporting labels: 11–12px
+
+### Layout Standards
+
+- Use a consistent spacing system based on multiples of 4 or 8.
+- Use compact, information-rich layouts.
+- Avoid excessive empty space.
+- Avoid oversized headings.
+- Avoid unnecessary full-screen forms.
+- Avoid giant dashboard cards containing very little information.
+- Avoid excessive gradients and shadows.
+- Avoid unnecessary animations that slow down workflows.
+- Maintain consistent alignment across all screens.
+
+The application should be designed primarily for 1920×1080 and 2560×1440 desktop workstations while remaining usable at 1366×768.
+
+## 4. Technical Requirements
+
+Retain Java as the application's primary and only general-purpose programming language.
+
+Preferred technologies:
+
+- Java 21 LTS
+- JavaFX
+- Maven
+- JDBC
+- SQLite for standalone installations
+- PostgreSQL support for future centralized deployments
+- JUnit
+- JavaFX CSS, if permitted
+- Java-based charting libraries
+- Java-based PDF generation
+- Java-based QR and barcode generation
+- Java-based networking
+- Eclipse IDE compatibility
+
+Consider appropriate libraries such as:
+
+- AtlantaFX
+- Ikonli
+- ControlsFX
+- FormsFX
+- RichTextFX
+- XChart
+- Apache PDFBox
+- ZXing
+- HikariCP
+- Flyway
+- SLF4J
+
+Evaluate compatibility before adding dependencies. Do not install libraries unnecessarily.
+
+Do not use React, Electron, JavaScript, HTML-based interfaces, or browser-based frontend frameworks.
+
+If the existing JavaFX controls cannot achieve the desired appearance, create reusable custom JavaFX components.
+
+Use custom chart rendering through JavaFX Canvas or other JavaFX components when necessary.
+
+## 5. Unified Enterprise Workspace
+
+CareOS must not behave like several disconnected applications.
+
+Create one unified application shell containing all hospital modules.
+
+Every employee signs in using one individual account.
+
+There must be no patient accounts, patient-facing portal, or patient registration login.
+
+Patients are managed as hospital records rather than application users.
+
+An employee's account may have access to multiple departments and responsibilities depending on assigned permissions.
+
+For example, a hospital administrator may have access to:
+
+- Hospital operations
+- Patient administration
+- Finance
+- Human resources
+- Pharmacy
+- Inventory
+- Facilities
+- Analytics
+- Security
+- System configuration
+
+A physician may have access to:
+
+- Patient records
+- Clinical documentation
+- Appointments
+- Orders
+- Prescriptions
+- Laboratory results
+- Assigned admissions
+
+Users must not need to log out and sign into a different account to access another authorized department.
+
+Implement a centralized permission system that controls the entire workspace.
+
+## 6. Enterprise Navigation Architecture
+
+Organize the sidebar into logical, collapsible categories.
+
+Do not display dozens of unrelated navigation buttons in a single flat list.
+
+### Command Center
+
+- Overview
+- Operations Center
+- My Workspace
+- Tasks and Approvals
+- Notifications
+
+### Patient Services
+
+- Patient Directory
+- Patient Registration
+- Appointments
+- Queue Management
+- Admissions
+- Transfers
+- Discharges
+
+### Clinical Services
+
+- Electronic Health Records
+- Physician Workspace
+- Nursing Station
+- Emergency Department
+- Intensive Care
+- Clinical Orders
+- Medication Administration
+- Care Plans
+- Clinical Documentation
+
+### Diagnostics
+
+- Laboratory
+- Radiology
+- Imaging Requests
+- Diagnostic Results
+- Blood Bank
+
+### Hospital Operations
+
+- Bed Management
+- Interactive Floor Plans
+- Operating Rooms
+- Facilities
+- Equipment
+- Housekeeping
+- Maintenance
+- Transport Services
+
+### Pharmacy and Supply Chain
+
+- Pharmacy
+- Medicine Inventory
+- Medical Supplies
+- Procurement
+- Suppliers
+- Purchase Orders
+- Stock Transfers
+- Inventory Audits
+
+### Finance
+
+- Patient Billing
+- Payments
+- Insurance and Claims
+- PhilHealth
+- Accounts Receivable
+- Expenses
+- Revenue
+- Financial Reports
+
+### Workforce
+
+- Employee Directory
+- Departments
+- Staff Scheduling
+- Attendance
+- Leave Management
+- Payroll Records
+- Credentials and Licenses
+
+### Intelligence
+
+- Hospital Analytics
+- Clinical Analytics
+- Financial Analytics
+- Operational Analytics
+- Report Builder
+
+### Administration
+
+- User Management
+- Roles and Permissions
+- Approval Workflows
+- Audit Logs
+- Master Data
+- System Configuration
+- Database Management
+- Security Center
+
+The sidebar must dynamically adapt to the current user's permissions.
+
+Allow users to collapse sections, pin frequently used modules, and access recent pages.
+
+## 7. Global Application Shell
+
+Create a persistent application shell that remains consistent throughout the system.
+
+### Sidebar
+
+Include:
+
+- CareOS logo
+- Hospital identity
+- Collapsible navigation categories
+- Active page indicator
+- Notification counters
+- Favorite modules
+- Recent pages
+- User profile
+- Settings
+- Sidebar collapse control
+
+### Top Navigation Bar
+
+Include:
+
+- Breadcrumb navigation
+- Global search
+- Command palette
+- Current hospital branch
+- Current department, where applicable
+- Date and time
+- Notification center
+- Task and approval counter
+- User profile menu
+- System connectivity indicator
+
+### Main Workspace
+
+Support:
+
+- Tabbed workspaces
+- Multiple open patient records
+- Split-view layouts
+- Contextual action panels
+- Resizable sections
+- Searchable tables
+- Expandable details
+- Slide-over panels
+- Modal dialogs
+- Persistent filters
+
+Users should be able to open multiple authorized records and move between them without losing their current work.
+
+### Global Command Palette
+
+Implement Ctrl+K to open a command palette.
+
+Allow users to:
+
+- Search authorized patient records
+- Search employees
+- Find hospital departments
+- Navigate to modules
+- Search invoices
+- Find appointments
+- Open reports
+- Locate rooms
+- Search medicines
+- Execute authorized quick actions
+
+Search results must respect access permissions.
+
+## 8. Enterprise Command Center
+
+Redesign the main dashboard to closely resemble the attached visual reference.
+
+The command center should provide a real-time operational overview of the entire hospital.
+
+### Primary KPI Cards
+
+Display configurable statistics such as:
+
+- Active patients
+- Emergency department patients
+- Critical alerts
+- Bed occupancy
+- Available beds
+- Active physicians
+- Pending laboratory requests
+- Pending surgeries
+- Today's appointments
+- Outstanding receivables
+- Daily revenue
+- Inventory warnings
+
+Each KPI card should include:
+
+- Compact icon
+- Clear metric name
+- Primary value
+- Relevant change indicator
+- Miniature sparkline
+- Contextual tooltip
+- Clickable drill-down action
+
+### Dashboard Visualization
+
+Include:
+
+- Weekly patient admissions bar chart
+- Emergency versus scheduled admission comparison
+- Department distribution donut chart
+- Hospital occupancy trend
+- Patient census trend
+- Revenue trend
+- Appointment completion rate
+- Laboratory turnaround times
+- Emergency department waiting times
+- Medicine consumption
+- Operating room utilization
+
+Use visually sophisticated charts with:
+
+- Rounded bars
+- Subtle gridlines
+- Interactive tooltips
+- Date range controls
+- Smooth line rendering
+- Area gradients used sparingly
+- Segmented donut charts
+- Compact legends
+- Clickable data points
+
+All displayed metrics must come from stored records.
+
+### Operational Panels
+
+Include:
+
+- Priority patient queue
+- Hospital activity feed
+- Pending approvals
+- Department workload
+- Critical inventory warnings
+- Upcoming surgeries
+- Recently admitted patients
+- Bed availability
+- Staff availability
+- Equipment maintenance warnings
+
+Allow dashboard widgets to be configured based on user permissions and preferences.
+
+## 9. Patient Administration System
+
+Implement a comprehensive Master Patient Index.
+
+Every patient must have a unique Medical Record Number.
+
+Support:
+
+- Patient registration
+- Patient demographics
+- Contact information
+- Emergency contacts
+- Government identification fields
+- Insurance information
+- PhilHealth information
+- Patient photograph
+- Duplicate record detection
+- Patient record merging with approval
+- Patient status
+- Historical visits
+- Patient identification wristbands
+- QR and barcode identification
+- Document attachments
+- Patient search
+- Advanced filters
+
+Separate patient identity from individual hospital encounters.
+
+A patient may have multiple outpatient visits, emergency encounters, and inpatient admissions.
+
+Maintain permanent links between the patient's identity and all associated hospital records.
+
+## 10. Electronic Health Record System
+
+Create a comprehensive longitudinal electronic health record.
+
+Each patient should have a dedicated clinical workspace.
+
+### Patient Header
+
+Display:
+
+- Patient name
+- Medical Record Number
+- Age
+- Sex
+- Blood type, when recorded
+- Allergy indicators
+- Current encounter
+- Attending physician
+- Assigned department
+- Room and bed
+- Insurance status
+- Important staff-entered clinical alerts
+
+### Patient Record Tabs
+
+- Overview
+- Timeline
+- Encounters
+- Medical History
+- Allergies
+- Diagnoses
+- Vital Signs
+- Clinical Notes
+- Medications
+- Prescriptions
+- Laboratory Results
+- Radiology
+- Procedures
+- Surgeries
+- Nursing Notes
+- Care Plans
+- Admissions
+- Documents
+- Billing
+
+### Clinical Documentation
+
+Support:
+
+- Structured clinical notes
+- SOAP notes
+- Consultation notes
+- Progress notes
+- Nursing assessments
+- Medical history
+- Family history
+- Surgical history
+- Physician-entered diagnoses
+- Diagnosis codes
+- Treatment plans
+- Clinical attachments
+- Author identification
+- Record timestamps
+- Note signing
+- Amendments
+- Version history
+
+Signed records should not be silently overwritten.
+
+Maintain an audit trail of changes and amendments.
+
+## 11. Appointment and Scheduling System
+
+Create an enterprise scheduling system.
+
+Include:
+
+- Daily calendar
+- Weekly calendar
+- Monthly calendar
+- Physician schedules
+- Department schedules
+- Room schedules
+- Procedure schedules
+- Operating room schedules
+- Staff availability
+- Appointment booking
+- Rescheduling
+- Cancellation
+- Waitlists
+- Appointment reminders
+- Conflict detection
+- Recurring schedules
+- Appointment history
+
+Use drag-and-drop scheduling where appropriate.
+
+Prevent conflicting bookings.
+
+Provide a scheduling board that displays multiple physicians or rooms simultaneously.
+
+## 12. Queue Management
+
+Implement centralized queue management across hospital departments.
+
+Include:
+
+- Outpatient queues
+- Emergency queues
+- Laboratory queues
+- Radiology queues
+- Pharmacy queues
+- Billing queues
+- Department-specific queue numbers
+- Queue transfers
+- Queue prioritization by authorized staff
+- Estimated waiting times
+- Call next patient
+- Recall patient
+- Skip patient
+- Queue history
+- Queue performance analytics
+
+Create a separate full-screen public queue display.
+
+Public displays must use queue numbers rather than exposing private patient information.
+
+## 13. Admission, Discharge, and Transfer System
+
+Create a complete ADT system.
+
+Include:
+
+- Inpatient admission
+- Outpatient encounters
+- Emergency encounters
+- Admission requests
+- Admission approvals
+- Room assignment
+- Bed assignment
+- Attending physician assignment
+- Department transfers
+- Room transfers
+- Bed transfers
+- Discharge planning
+- Discharge summaries
+- Discharge approvals
+- Clearance tracking
+- Billing clearance
+- Pharmacy clearance
+- Bed release
+- Housekeeping requests
+- Admission history
+- Transfer history
+
+Create explicit encounter and admission lifecycle states.
+
+Prevent duplicate active admissions and conflicting bed assignments.
+
+## 14. Interactive Hospital Digital Floor Plan
+
+Make this one of CareOS's signature features.
+
+Create a fully interactive digital representation of the hospital.
+
+Support:
+
+- Multiple buildings
+- Multiple floors
+- Department zones
+- Patient rooms
+- General wards
+- Private rooms
+- Intensive care units
+- Emergency department
+- Operating rooms
+- Recovery rooms
+- Isolation rooms
+- Laboratory
+- Radiology
+- Pharmacy
+- Reception
+- Billing
+- Administrative offices
+
+### Interactive Features
+
+- Zooming
+- Panning
+- Floor switching
+- Building switching
+- Room selection
+- Bed selection
+- Department filters
+- Occupancy filters
+- Search by room number
+- Search by patient
+- Live occupancy indicators
+- Contextual information panels
+
+### Bed Statuses
+
+- Available
+- Reserved
+- Occupied
+- Cleaning
+- Maintenance
+- Isolation
+- Out of Service
+
+Selecting a bed should display authorized information and available actions.
+
+Room occupancy must update automatically when admissions, transfers, or discharges occur.
+
+The floor plan must be connected to the actual database, not simply decorative graphics.
+
+## 15. Physician Workspace
+
+Create a specialized physician workspace.
+
+Include:
+
+- Assigned patients
+- Current appointments
+- Active consultations
+- Inpatient rounds
+- Pending clinical orders
+- Pending laboratory results
+- Pending radiology results
+- Prescription history
+- Patient alerts
+- Follow-up tasks
+- Clinical documentation
+- Admission requests
+- Discharge requests
+
+Physicians should be able to access the relevant patient information without repeatedly navigating between unrelated screens.
+
+## 16. Nursing Station
+
+Create a centralized nursing operations workspace.
+
+Include:
+
+- Ward census
+- Assigned patients
+- Patient care tasks
+- Vital sign recording
+- Medication administration records
+- Intake and output records
+- Nursing assessments
+- Nursing notes
+- Shift handover
+- Patient transfer requests
+- Bedside care checklists
+- Care plan tracking
+- Pending physician orders
+
+Create a visual ward board that displays assigned beds and patient statuses.
+
+Support chronological vital-sign charts and recorded monitoring history.
+
+Generated monitoring data must remain separate from actual recorded measurements. Do not present generated measurements as authentic clinical readings.
+
+## 17. Emergency Department
+
+Create a dedicated emergency department command center.
+
+Include:
+
+- Emergency registration
+- Staff-assigned triage categories
+- Emergency patient tracking
+- Emergency bed availability
+- Assigned physician
+- Assigned nurse
+- Arrival time
+- Waiting duration
+- Treatment status
+- Pending orders
+- Admission requests
+- Transfers
+- Discharge
+- Emergency department census
+- Emergency department performance reports
+
+Do not automatically diagnose patients or assign clinical urgency through unvalidated algorithms.
+
+Clinical decisions remain with authorized healthcare personnel.
+
+## 18. Intensive Care Unit
+
+Create an ICU management workspace.
+
+Include:
+
+- ICU bed board
+- Assigned patients
+- Recorded vital-sign trends
+- Nursing observations
+- Physician notes
+- Medication records
+- Equipment assignments
+- Patient care tasks
+- Staff-entered clinical alerts
+- Transfer requests
+- ICU admission history
+
+Provide sophisticated monitoring-style visualizations without presenting the application as a certified medical monitoring device.
+
+## 19. Operating Room and Surgical Management
+
+Include:
+
+- Surgical requests
+- Operating room schedules
+- Surgeon assignments
+- Anesthesiologist assignments
+- Nursing team assignments
+- Procedure information
+- Preoperative checklist
+- Surgical equipment requirements
+- Operating room status
+- Procedure start and end times
+- Postoperative notes
+- Recovery room assignments
+- Surgery cancellation records
+- Operating room utilization analytics
+
+Track the entire surgical encounter from scheduling to recovery.
+
+## 20. Centralized Clinical Order Management
+
+Create a computerized provider order entry system.
+
+Authorized physicians should be able to create:
+
+- Laboratory orders
+- Radiology orders
+- Medication orders
+- Procedure orders
+- Nursing care orders
+- Admission requests
+- Referral requests
+
+Every order must have:
+
+- Unique order number
+- Associated patient
+- Associated encounter
+- Ordering physician
+- Receiving department
+- Order priority
+- Creation timestamp
+- Current status
+- Completion timestamp
+- Relevant notes
+
+Use standardized order states:
+
+- Draft
+- Submitted
+- Accepted
+- In Progress
+- Completed
+- Cancelled
+
+Ensure orders appear automatically in the appropriate receiving department's worklist.
+
+## 21. Laboratory Information System
+
+Create a comprehensive laboratory module.
+
+Include:
+
+- Laboratory test catalog
+- Laboratory order worklist
+- Specimen collection
+- Specimen identification
+- Barcode labels
+- Sample tracking
+- Processing status
+- Result entry
+- Result verification
+- Result approval
+- Result release
+- Reference ranges
+- Staff-entered result flags
+- Laboratory history
+- Turnaround time analytics
+- Laboratory inventory
+
+Laboratory results must automatically appear in the authorized patient record after release.
+
+Track who entered, verified, and released each result.
+
+## 22. Radiology Information System
+
+Include:
+
+- Imaging requests
+- Imaging appointment scheduling
+- X-ray requests
+- CT requests
+- MRI requests
+- Ultrasound requests
+- Procedure worklists
+- Radiologist assignments
+- Imaging reports
+- Image attachments
+- Report verification
+- Report release
+- Imaging history
+
+Create a structured image viewer for supported image formats.
+
+Design an integration boundary for future DICOM and PACS connectivity without falsely claiming that such integration already exists.
+
+## 23. Blood Bank Management
+
+Include:
+
+- Blood product inventory
+- Blood groups
+- Unit identifiers
+- Collection dates
+- Expiration dates
+- Storage records
+- Blood product requests
+- Reservation records
+- Issuance records
+- Transfusion documentation
+- Inventory alerts
+- Traceability
+
+Do not implement automated transfusion compatibility decisions without appropriate validated clinical requirements.
+
+## 24. Pharmacy Management System
+
+Create an enterprise pharmacy workspace.
+
+Include:
+
+- Medicine master catalog
+- Generic and brand names
+- Medicine categories
+- Dosage forms
+- Strengths
+- Batch numbers
+- Expiration dates
+- Suppliers
+- Storage locations
+- Stock levels
+- Reorder levels
+- Prescription worklist
+- Prescription verification
+- Dispensing records
+- Partial dispensing
+- Medication returns
+- Stock adjustments
+- Stock transfers
+- Inventory audits
+- Controlled inventory access
+- Purchase requests
+- Medicine pricing
+- Expiration alerts
+- Low-stock alerts
+
+Maintain complete inventory transaction history.
+
+Prevent negative stock quantities and dispensing of expired inventory.
+
+Dispensing transactions must update inventory and patient billing consistently.
+
+## 25. Medication Administration Records
+
+Create an electronic medication administration record.
+
+Include:
+
+- Physician medication orders
+- Scheduled administration records
+- Assigned nurse
+- Administration timestamps
+- Administered quantities
+- Missed administrations
+- Held medications
+- Refused medications
+- Staff-entered reasons
+- Medication history
+- Audit trail
+
+Separate medication ordering, pharmacy dispensing, and nursing administration into connected workflows.
+
+## 26. Supply Chain and Procurement
+
+Create a complete hospital supply chain module.
+
+Include:
+
+- Medical supplies
+- General supplies
+- Consumables
+- Inventory warehouses
+- Department stockrooms
+- Supplier directory
+- Purchase requisitions
+- Purchase orders
+- Receiving records
+- Stock issuance
+- Stock transfers
+- Stock adjustments
+- Inventory counting
+- Inventory reconciliation
+- Reorder levels
+- Procurement approvals
+- Supplier performance
+- Inventory valuation
+- Expiration tracking
+- Procurement history
+
+Implement configurable approval workflows.
+
+Maintain traceability from purchase request to receipt and departmental consumption.
+
+## 27. Equipment and Asset Management
+
+Track hospital equipment and assets.
+
+Include:
+
+- Asset identification
+- Asset category
+- Serial number
+- Manufacturer
+- Model
+- Purchase date
+- Assigned department
+- Current location
+- Equipment status
+- Warranty information
+- Maintenance schedule
+- Calibration records
+- Repair history
+- Asset transfers
+- Equipment reservations
+- Asset retirement
+- Maintenance costs
+
+Support QR or barcode-based asset identification.
+
+Create equipment availability dashboards.
+
+## 28. Facilities and Housekeeping
+
+Include:
+
+- Room cleaning requests
+- Bed cleaning requests
+- Housekeeping assignments
+- Maintenance tickets
+- Facility inspections
+- Equipment repair requests
+- Department service requests
+- Request priority
+- Assigned personnel
+- Completion status
+- Service history
+- Maintenance schedules
+
+When a patient is discharged, the corresponding bed should automatically enter the appropriate cleaning workflow before becoming available again.
+
+## 29. Hospital Transport Management
+
+Include:
+
+- Internal patient transport requests
+- Wheelchair requests
+- Stretcher requests
+- Department transfers
+- Assigned transport personnel
+- Pickup location
+- Destination
+- Request status
+- Request timestamps
+- Transport history
+
+Provide a centralized transport worklist.
+
+## 30. Enterprise Billing System
+
+Create a centralized hospital revenue cycle system.
+
+Automatically collect authorized charges from:
+
+- Consultations
+- Room usage
+- Procedures
+- Surgeries
+- Laboratory tests
+- Radiology
+- Medicines
+- Medical supplies
+- Equipment usage
+- Other hospital services
+
+Include:
+
+- Patient charge ledger
+- Itemized statements
+- Invoice generation
+- Partial payments
+- Payment allocation
+- Discounts
+- Refund requests
+- Credit adjustments
+- Outstanding balances
+- Billing approvals
+- Billing history
+- Payment history
+- Receipt generation
+- Accounts receivable
+- Cashier reconciliation
+- Daily transaction summaries
+- Financial audit trail
+
+Use Philippine pesos as the default currency.
+
+Use BigDecimal for financial calculations.
+
+Financial records must not be silently deleted or overwritten.
+
+Implement reversals and adjustments with appropriate authorization.
+
+Do not process real financial transactions without a separately authorized and implemented payment integration.
+
+## 31. Insurance, HMO, and PhilHealth Management
+
+Create a dedicated insurance and claims workspace.
+
+Include:
+
+- Insurance provider directory
+- HMO directory
+- Patient coverage records
+- Policy information
+- Coverage verification records
+- Authorization requests
+- Claim preparation
+- Claim documents
+- Claim status tracking
+- Approved amounts
+- Denied amounts
+- Outstanding claims
+- Insurance deductions
+- PhilHealth-related administrative records
+- Claims history
+
+Support configurable benefit and deduction rules.
+
+Do not hardcode unverified current PhilHealth policies or claim official integration without implementing it.
+
+## 32. Finance and Accounting
+
+Include:
+
+- Revenue tracking
+- Department revenue
+- Expense records
+- Supplier payments
+- Accounts receivable
+- Accounts payable
+- Cashier reconciliation
+- Financial adjustments
+- Cost centers
+- Budget records
+- Financial reporting
+- Transaction audit logs
+
+Provide financial dashboards with:
+
+- Daily revenue
+- Monthly revenue
+- Revenue by department
+- Revenue by service category
+- Outstanding receivables
+- Expense trends
+- Collection rates
+
+Ensure all displayed financial figures reconcile with underlying transaction records.
+
+## 33. Human Resources and Workforce Management
+
+Include:
+
+- Employee directory
+- Employee profiles
+- Employee identification numbers
+- Departments
+- Job positions
+- Employment status
+- Professional credentials
+- License expiration tracking
+- Staff schedules
+- Shift assignments
+- Attendance records
+- Leave requests
+- Leave approvals
+- Overtime records
+- Payroll records
+- Department staffing levels
+- Employee activity history
+
+Provide a visual workforce scheduling board.
+
+Prevent conflicting shift assignments where appropriate.
+
+## 34. Tasks, Notifications, and Approvals
+
+Create a centralized workflow engine.
+
+Users should have a personal task inbox containing:
+
+- Assigned tasks
+- Pending approvals
+- Pending requests
+- Upcoming deadlines
+- Unread notifications
+- Department work items
+- Escalated requests
+
+Support:
+
+- Task assignment
+- Task reassignment
+- Task priority
+- Due dates
+- Comments
+- Status tracking
+- Approval chains
+- Rejection reasons
+- Completion history
+
+Example approval workflows:
+
+- Purchase requests
+- Inventory adjustments
+- Billing discounts
+- Refund requests
+- Patient record merges
+- Employee leave
+- Admission requests
+- Discharge requests
+- Maintenance requests
+
+Every workflow must have a clear owner and status.
+
+## 35. Enterprise Analytics and Intelligence
+
+Create a centralized analytics workspace.
+
+### Clinical Analytics
+
+- Patient census
+- Admission trends
+- Encounter distribution
+- Recorded diagnosis distribution
+- Department activity
+- Average length of stay
+- Readmission records
+- Discharge trends
+
+### Operational Analytics
+
+- Bed occupancy
+- Emergency waiting times
+- Appointment completion rates
+- Department workload
+- Operating room utilization
+- Laboratory turnaround times
+- Equipment availability
+- Staff utilization
+
+### Financial Analytics
+
+- Revenue trends
+- Outstanding balances
+- Insurance receivables
+- Department revenue
+- Expense distribution
+- Collection performance
+
+### Inventory Analytics
+
+- Medicine consumption
+- Stock movement
+- Expiring inventory
+- Procurement activity
+- Inventory valuation
+- Supplier performance
+
+Support:
+
+- Date range filters
+- Department filters
+- Hospital branch filters
+- Comparison periods
+- Drill-down reports
+- Interactive charts
+- Exportable tables
+- Saved report configurations
+
+All analytics must be calculated from actual stored records.
+
+Do not generate arbitrary dashboard statistics.
+
+## 36. Enterprise Report Builder
+
+Create a configurable report generation system.
+
+Users with appropriate permissions should be able to:
+
+- Select a report category
+- Select a data source
+- Select permitted columns
+- Apply filters
+- Group results
+- Sort results
+- Preview reports
+- Export to PDF
+- Export to CSV
+- Export to Excel where practical
+- Print reports
+- Save report configurations
+
+Generated reports should include CareOS branding, hospital identity, generation timestamps, and the authorized employee responsible for generating the report.
+
+Apply permission checks to all report data and exports.
+
+## 37. Granular Role-Based Access Control
+
+This is one of the most important requirements.
+
+Do not implement access control using only a hardcoded role enum.
+
+Create a database-driven role and permission management system.
+
+Each user account may have multiple roles.
+
+Each role may have multiple permissions.
+
+Permissions must be configurable through an administration interface.
+
+Support actions such as:
+
+- View
+- Create
+- Edit
+- Archive
+- Approve
+- Reject
+- Sign
+- Release
+- Export
+- Print
+- Assign
+- Configure
+
+Example permissions:
+
+- patient.view
+- patient.create
+- patient.edit
+- patient.merge
+- clinical.notes.view
+- clinical.notes.create
+- clinical.notes.sign
+- laboratory.results.enter
+- laboratory.results.verify
+- laboratory.results.release
+- pharmacy.inventory.view
+- pharmacy.inventory.adjust
+- pharmacy.prescriptions.dispense
+- billing.invoice.create
+- billing.discount.approve
+- finance.reports.export
+- administration.users.manage
+- administration.permissions.manage
+- audit.logs.view
+
+Support additional access scopes:
+
+- Hospital-wide
+- Branch-specific
+- Department-specific
+- Ward-specific
+- Assigned patients only
+- Own records only
+
+### Permission Management Interface
+
+Create a professional permission matrix.
+
+Administrators should be able to:
+
+- Create roles
+- Duplicate roles
+- Edit roles
+- Assign permissions
+- Assign multiple roles to users
+- Configure access scopes
+- Review effective permissions
+- Revoke access
+- Deactivate accounts
+
+The application must enforce permissions at the service and data-access layers.
+
+Hiding buttons alone is not sufficient.
+
+Prevent unauthorized access through direct navigation, search results, reports, and exported documents.
+
+## 38. Security Center
+
+Implement:
+
+- Secure password hashing
+- Unique individual employee accounts
+- Session management
+- Session timeout
+- Account locking
+- Failed login tracking
+- Password change
+- Password reset workflows
+- Account activation and deactivation
+- Access history
+- Permission change history
+- Audit logs
+- Sensitive record access tracking
+- Export tracking
+- Database backup
+- Database restoration
+- Security event monitoring
+
+Never store passwords in plain text.
+
+Use established Java security libraries and appropriate password hashing algorithms.
+
+Design security around least-privilege access.
+
+Provide an administrative security dashboard.
+
+## 39. Audit Trail and Data Governance
+
+Maintain comprehensive audit records.
+
+Track:
+
+- User login
+- User logout
+- Patient record access
+- Record creation
+- Record modification
+- Record archiving
+- Clinical note signing
+- Prescription changes
+- Medicine dispensing
+- Laboratory result release
+- Financial transactions
+- Permission changes
+- Report exports
+- Administrative configuration changes
+
+Each audit entry should contain:
+
+- User identifier
+- Action
+- Entity type
+- Entity identifier
+- Timestamp
+- Relevant change information
+- Department or workstation context where available
+
+Prevent ordinary users from modifying audit records.
+
+Use archival, amendments, and version history instead of destructive deletion for important records.
+
+Do not include sensitive clinical information or passwords in ordinary application logs.
+
+## 40. Multi-Hospital and Multi-Branch Architecture
+
+Design CareOS so that it can support:
+
+- Multiple hospitals
+- Multiple branches
+- Multiple buildings
+- Multiple departments
+- Multiple wards
+- Multiple stockrooms
+- Multiple workstations
+
+Allow authorized users to switch between permitted branches without signing into another account.
+
+Support branch-specific:
+
+- Departments
+- Employees
+- Rooms
+- Inventory
+- Billing
+- Reports
+- Configuration
+
+Keep records appropriately scoped.
+
+The initial installation may operate with one hospital and one branch, but the database architecture should support future expansion.
+
+## 41. Database Architecture
+
+Inspect the existing database before making changes.
+
+Do not discard existing working data unnecessarily.
+
+Design a normalized relational database with appropriate:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Indexes
+- Transactions
+- Versioned migrations
+- Referential integrity
+- Record timestamps
+- Audit fields
+- Status fields
+- Archival fields
+
+Organize the database into logical domains:
+
+- Identity and access
+- Hospital organization
+- Patient identity
+- Encounters
+- Clinical records
+- Clinical orders
+- Laboratory
+- Radiology
+- Pharmacy
+- Inventory
+- Procurement
+- Facilities
+- Assets
+- Billing
+- Finance
+- Workforce
+- Notifications
+- Tasks
+- Audit
+- Configuration
+
+Use a centralized patient identity and encounter model.
+
+All departments must reference shared patient and encounter identifiers.
+
+Use database transactions for operations involving multiple related records.
+
+For example, medicine dispensing should update the dispensing record, inventory transaction, and patient charge together.
+
+Prevent partial updates and inconsistent records.
+
+Provide migration scripts rather than relying on destructive database resets.
+
+## 42. Object-Oriented Architecture
+
+Maintain a strong Java OOP architecture.
+
+The project must demonstrate:
+
+- Encapsulation
+- Inheritance
+- Abstraction
+- Polymorphism
+- Abstract classes
+- Interfaces
+- Method overriding
+- Method overloading
+- Constructor chaining
+- Composition
+- Generics
+- Collections
+- Enumerations
+- Exception handling
+- Multithreading
+- Event-driven programming
+
+Use meaningful abstract classes such as:
+
+- Person
+- Employee
+- HospitalService
+- ClinicalOrder
+- FinancialTransaction
+- InventoryTransaction
+- HospitalAsset
+
+Use meaningful interfaces such as:
+
+- Billable
+- Auditable
+- Searchable
+- Reportable
+- Schedulable
+- Approvable
+- Notifiable
+- Exportable
+- Identifiable
+
+Use inheritance only when a genuine is-a relationship exists.
+
+Use composition for flexible employee roles and permissions.
+
+Do not hardcode employee access based solely on Java subclasses.
+
+Demonstrate polymorphism through different clinical orders, billing services, inventory transactions, and report types.
+
+Create a maintainable architecture using:
+
+- Domain models
+- Repositories
+- Services
+- Controllers
+- View models
+- Views
+- Reusable components
+- Security services
+- Validation services
+- Workflow services
+- Event handling
+
+Keep business logic separate from graphical interface code.
+
+## 43. Modular Package Architecture
+
+Organize the application by business domain and shared infrastructure.
+
+Suggested structure:
+
+    com.careos
+    ├── app
+    ├── core
+    │   ├── security
+    │   ├── permissions
+    │   ├── database
+    │   ├── events
+    │   ├── validation
+    │   └── exceptions
+    ├── design
+    │   ├── theme
+    │   ├── components
+    │   ├── icons
+    │   ├── charts
+    │   └── layouts
+    ├── modules
+    │   ├── dashboard
+    │   ├── patients
+    │   ├── encounters
+    │   ├── clinical
+    │   ├── appointments
+    │   ├── emergency
+    │   ├── nursing
+    │   ├── laboratory
+    │   ├── radiology
+    │   ├── pharmacy
+    │   ├── surgery
+    │   ├── admissions
+    │   ├── facilities
+    │   ├── inventory
+    │   ├── procurement
+    │   ├── assets
+    │   ├── billing
+    │   ├── finance
+    │   ├── workforce
+    │   ├── analytics
+    │   ├── reports
+    │   └── administration
+    ├── shared
+    └── util
+
+Each module should have appropriate models, repositories, services, controllers, and views.
+
+Avoid creating excessively large classes.
+
+Avoid placing all application logic inside Main.java.
+
+## 44. Enterprise Design System
+
+Build a reusable component library before redesigning every module.
+
+Create standardized components for:
+
+- Application shell
+- Sidebar navigation
+- Top navigation
+- Breadcrumbs
+- Page headers
+- KPI cards
+- Sparkline charts
+- Bar charts
+- Donut charts
+- Area charts
+- Line charts
+- Data tables
+- Filter bars
+- Search inputs
+- Dropdown menus
+- Date range selectors
+- Segmented controls
+- Status badges
+- Progress indicators
+- Tab bars
+- Dialogs
+- Slide-over panels
+- Toast notifications
+- Empty states
+- Loading skeletons
+- Pagination
+- Form fields
+- Context menus
+- Command palette
+- Calendar views
+- Timeline components
+- Floor plan components
+
+Every module must use the same design system.
+
+Do not independently style every page.
+
+## 45. Enterprise Data Tables
+
+Tables are a major part of hospital software.
+
+Create professional, compact, highly functional data tables.
+
+Support:
+
+- Column sorting
+- Column resizing
+- Column visibility
+- Column reordering
+- Sticky headers
+- Pagination
+- Row selection
+- Multi-row selection
+- Search
+- Advanced filters
+- Saved filters
+- Status badges
+- Contextual row actions
+- Right-click context menus
+- Expandable rows
+- Export
+- Keyboard navigation
+
+Use consistent table styling across all modules.
+
+Clicking a row should open the relevant record or contextual detail panel.
+
+## 46. Interaction and Animation
+
+Use purposeful animations.
+
+Include:
+
+- Smooth sidebar expansion
+- Subtle page transitions
+- Animated chart updates
+- Hover transitions
+- Dialog transitions
+- Slide-over panels
+- Toast notifications
+- Loading indicators
+- Expandable table rows
+- Smooth floor plan zooming
+- Theme transitions
+
+Animations should generally be short and responsive.
+
+Avoid excessive animation in time-sensitive workflows.
+
+Provide reduced-motion preferences.
+
+## 47. Human-Computer Interaction Requirements
+
+Apply Nielsen's ten usability heuristics throughout the application.
+
+Prioritize:
+
+- Visibility of system status
+- Familiar hospital terminology
+- Consistency
+- Error prevention
+- User control
+- Recognition rather than recall
+- Efficient workflows
+- Accessible information
+- Clear error recovery
+- Contextual assistance
+
+Reduce unnecessary clicks.
+
+Frequently performed hospital tasks should be accessible through quick actions and keyboard shortcuts.
+
+Use progressive disclosure so advanced options do not overwhelm ordinary workflows.
+
+Use clear labels alongside icons.
+
+Never rely solely on color to communicate status.
+
+Maintain readable contrast despite the dark visual style.
+
+## 48. Application Performance
+
+CareOS must remain responsive as the number of records increases.
+
+Implement:
+
+- Background database operations
+- Asynchronous tasks
+- Efficient SQL queries
+- Database indexing
+- Pagination
+- Lazy loading
+- Virtualized tables
+- Debounced search
+- Appropriate caching
+- Efficient chart rendering
+- Resource cleanup
+- Connection management
+
+Avoid blocking the JavaFX application thread.
+
+Avoid loading every hospital record into memory unnecessarily.
+
+Provide realistic performance testing with large synthetic datasets.
+
+## 49. System Interconnectivity
+
+All modules must communicate through shared services and records.
+
+Example workflow:
+
+1. A patient is registered.
+2. An appointment is scheduled.
+3. The patient checks in.
+4. A queue entry is created.
+5. A nurse records vital signs.
+6. A physician opens the encounter.
+7. Clinical notes are recorded.
+8. Laboratory and radiology orders are submitted.
+9. Receiving departments process the orders.
+10. Results are released into the patient's record.
+11. A prescription is issued.
+12. The pharmacy processes the prescription.
+13. Inventory is updated.
+14. Relevant charges appear in billing.
+15. The patient is admitted if required.
+16. A room and bed are assigned.
+17. The digital floor plan updates.
+18. Nursing tasks are generated.
+19. Hospital services continue recording charges.
+20. Discharge clearance is completed.
+21. The patient's bill is finalized.
+22. Payment is recorded.
+23. The patient is discharged.
+24. Housekeeping receives a cleaning request.
+25. The bed becomes available after cleaning.
+26. Analytics and reports update.
+
+This must operate as one connected workflow.
+
+Do not create isolated CRUD pages that cannot communicate with each other.
+
+## 50. Application Settings
+
+Provide comprehensive settings for:
+
+- Hospital identity
+- Branch configuration
+- Department configuration
+- User preferences
+- Appearance
+- Light and dark themes
+- Font size
+- Display density
+- Accessibility
+- Notification preferences
+- Date and time formats
+- Currency
+- Document numbering
+- Receipt configuration
+- Report branding
+- Approval workflows
+- Backup schedules
+- Database configuration
+- Security policies
+
+Support customizable workspace preferences per user.
+
+## 51. Data and Content Standards
+
+Populate the application with realistic synthetic hospital records for development, testing, and presentation.
+
+Create coherent relationships between:
+
+- Patients
+- Employees
+- Appointments
+- Encounters
+- Admissions
+- Rooms
+- Prescriptions
+- Laboratory orders
+- Inventory
+- Invoices
+- Payments
+
+Avoid random data that contradicts other records.
+
+Do not display unnecessary "demo mode," "student project," or "sample application" banners throughout the interface.
+
+Present CareOS as a polished software product.
+
+Maintain accurate technical documentation regarding its implementation scope, synthetic data, limitations, and deployment requirements.
+
+Do not falsely claim clinical certification, regulatory compliance, official hospital affiliation, or integrations that have not been implemented.
+
+## 52. Testing and Quality Assurance
+
+Implement automated and manual testing.
+
+Test:
+
+- Authentication
+- Authorization
+- Patient registration
+- Duplicate prevention
+- Appointment conflicts
+- Queue transitions
+- Clinical order workflows
+- Laboratory result release
+- Pharmacy dispensing
+- Inventory consistency
+- Bed assignment
+- Admission and discharge
+- Billing calculations
+- Payment allocation
+- Audit logging
+- Report permissions
+- Database transactions
+- Backup and restoration
+
+Include tests for unauthorized actions.
+
+Verify that users cannot access restricted records through alternate navigation or exports.
+
+Verify that important operations remain consistent after application restarts.
+
+## 53. Mandatory Redesign Process
+
+Before modifying the existing application:
+
+1. Inspect the complete source code.
+2. Inspect the existing database.
+3. Identify implemented features.
+4. Identify incomplete features.
+5. Identify nonfunctional controls.
+6. Identify architectural problems.
+7. Identify inconsistent UI components.
+8. Identify duplicated code.
+9. Identify security weaknesses.
+10. Identify performance issues.
+
+Create a written assessment.
+
+Then establish the new CareOS design system based on the attached reference image.
+
+Redesign the application shell and command center first.
+
+The initial redesigned screens should establish the quality standard for the entire application.
+
+Do not proceed with mass-producing module screens until the visual foundation is consistent and functional.
+
+## 54. Development Priorities
+
+### Priority 0 — Foundation
+
+- Existing application assessment
+- New branding and logo
+- Design system
+- Application shell
+- Authentication
+- Database migrations
+- Granular permission system
+- Command center
+
+### Priority 1 — Connected Hospital Core
+
+- Patient directory
+- Encounters
+- Appointments
+- Queues
+- Clinical records
+- Physician workspace
+- Nursing station
+- Clinical orders
+- Laboratory
+- Pharmacy
+- Billing
+
+### Priority 2 — Hospital Operations
+
+- Admission and discharge
+- Bed management
+- Interactive hospital floor plan
+- Emergency department
+- Operating rooms
+- Radiology
+- Facilities
+- Equipment
+
+### Priority 3 — Enterprise Administration
+
+- Procurement
+- Supply chain
+- Workforce
+- Finance
+- Insurance
+- Claims
+- Approval workflows
+- Security center
+
+### Priority 4 — Advanced Enterprise Features
+
+- Report builder
+- Advanced analytics
+- Multi-branch support
+- Multi-workstation architecture
+- Workspace customization
+- Additional specialized departments
+
+Prioritize working interconnected features over unfinished visual placeholders.
+
+The entire scope is the product roadmap. Implement it systematically rather than attempting to generate every module simultaneously.
+
+## 55. Required Documentation
+
+Maintain:
+
+- README.md
+- ARCHITECTURE.md
+- DEVELOPMENT.md
+- DESIGN_SYSTEM.md
+- DATABASE.md
+- PERMISSIONS.md
+- SECURITY.md
+- TASKS.md
+- CHANGELOG.md
+- TESTING.md
+- OOP_CONCEPTS.md
+- HCI_PRINCIPLES.md
+
+Also maintain:
+
+- UML class diagrams
+- Entity relationship diagrams
+- System architecture diagrams
+- Workflow diagrams
+- Permission matrix
+- Module dependency map
+- User documentation
+
+Document where major OOP concepts are implemented so our development team can understand and explain the application.
+
+## 56. Non-Negotiable Development Rules
+
+- Do not deliver generic Java desktop interfaces.
+- Do not create disconnected modules.
+- Do not use permanently hardcoded dashboard statistics.
+- Do not create buttons that perform no action.
+- Do not create fake integrations.
+- Do not create patient login accounts.
+- Do not require employees to switch accounts to access authorized departments.
+- Do not rely solely on hidden buttons for authorization.
+- Do not duplicate patient information across unrelated databases.
+- Do not silently overwrite signed clinical records.
+- Do not silently delete financial transactions.
+- Do not destroy existing working data without justification.
+- Do not introduce unnecessary complexity.
+- Do not claim features are complete without testing them.
+- Do not sacrifice usability for visual effects.
+- Do not sacrifice visual consistency for development speed.
+
+## 57. Your Immediate Assignment
+
+Begin working on the existing CareOS application.
+
+Your first major objective is to transform the application's visual identity, architecture, and navigation into a unified enterprise hospital platform.
+
+Complete the following:
+
+1. Inspect and assess the existing application.
+2. Study the attached dashboard reference.
+3. Establish the revised CareOS branding.
+4. Create the original CareOS application logo.
+5. Create the complete design system.
+6. Redesign the login screen.
+7. Redesign the application shell.
+8. Implement the collapsible enterprise navigation.
+9. Redesign the main dashboard to match the reference's visual quality.
+10. Establish the centralized permission architecture.
+11. Review and improve the database structure.
+12. Connect the dashboard to actual database records.
+13. Compile and run the application.
+14. Inspect the rendered interface and correct visual inconsistencies.
+15. Test the implemented functionality.
+16. Document completed changes and remaining work.
+17. Continue through the prioritized enterprise modules.
+
+Do not stop after producing a proposal or architectural explanation.
+
+Work directly on the application files when the workspace provides access.
+
+Make concrete progress, compile regularly, and verify the resulting application.
+
+The final vision is CareOS as a sophisticated, centralized, highly interconnected enterprise hospital information system with a premium desktop experience, extensive hospital functionality, granular permission-based access, and a maintainable Java architecture.
