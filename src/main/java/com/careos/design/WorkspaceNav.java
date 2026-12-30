@@ -47,7 +47,7 @@ public final class WorkspaceNav extends VBox {
     private final String username;
     private String active=DASHBOARD;
     private boolean compact;
-
+// test
     public WorkspaceNav(Set<Permission> grants,Set<String> pins,List<String> recent,String username,
             Consumer<String> navigate,Runnable goHome,Runnable settings,Consumer<Boolean> compactChanged,boolean compact){
         this.pins=pins;this.recent=recent;this.username=username;this.navigate=navigate;this.goHome=goHome;
